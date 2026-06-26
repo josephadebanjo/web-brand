@@ -861,7 +861,7 @@ h3 { font-size: 1.3rem; line-height: 1.35; }
 .form-note {
   margin-top: 16px;
   font-size: 0.82rem;
-  color: var(--faint);
+  color: var(--muted);
 }
 @media (max-width: 640px) {
   .form-row { grid-template-columns: 1fr; }

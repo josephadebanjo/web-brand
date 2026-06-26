@@ -1,1 +1,6 @@
 .DS_Store
+node_modules/
+*.log
+
+# Preview crops (not used on the site)
+img/_crop_*.jpg
