@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://projectpecision.com/sitemap.xml
+Sitemap: https://josephadebanjo.com/sitemap.xml
