@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a1322">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Etch Line Qualification with SPC (JMP) | J. Adebanjo</title>
+  <meta name="description" content="Case study: qualifying six semiconductor etch lines with control charts, process capability, and variance components in JMP. One line is ready to ship.">
+  <meta property="og:title" content="Etch Line Qualification with SPC (JMP) | J. Adebanjo">
+  <meta property="og:description" content="Case study: qualifying six semiconductor etch lines with control charts, process capability, and variance components in JMP. One line is ready to ship.">
+  <meta property="og:site_name" content="Joseph Adebanjo">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://josephadebanjo.com/img/headshot.jpg">
+  <meta property="og:image:alt" content="Portrait of Joseph Adebanjo, Ph.D.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Etch Line Qualification with SPC (JMP) | J. Adebanjo">
+  <meta name="twitter:description" content="Case study: qualifying six semiconductor etch lines with control charts, process capability, and variance components in JMP. One line is ready to ship.">
+  <meta name="twitter:image" content="https://josephadebanjo.com/img/headshot.jpg">
+  <meta property="og:url" content="https://josephadebanjo.com/etch-spc-case-study.html">
+  <link rel="canonical" href="https://josephadebanjo.com/etch-spc-case-study.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a1322'/%3E%3Ctext x='50' y='68' font-family='Arial' font-size='52' font-weight='bold' fill='%2310b5b3' text-anchor='middle'%3EJA%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Qualifying Six Semiconductor Etch Lines with SPC and Process Capability",
+    "author": { "@type": "Person", "name": "Joseph Adebanjo", "url": "https://josephadebanjo.com/" },
+    "datePublished": "2026-11-26",
+    "about": ["Statistical Process Control", "Process Capability", "Semiconductor Etching", "JMP"],
+    "url": "https://josephadebanjo.com/etch-spc-case-study.html"
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">JA</span>Joseph Adebanjo</a>
+    <button type="button" class="nav-toggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="/Joseph_Adebanjo_Resume.pdf">Resume</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-hero">
+  <div class="container on-dark on-top">
+    <span class="kicker">Case Study · Statistical Process Control</span>
+    <h1>Which etch lines are <span class="accent-text">ready to ship?</span></h1>
+    <p>Qualifying six semiconductor etch lines with control charts, process capability, and nested variance components in JMP.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2 cs-intro">
+      <div class="reveal">
+        <span class="kicker">The Problem</span>
+        <h2>Six new lines, one spec, one decision</h2>
+        <p class="prose-muted">A fab brought new plasma etch lines online and needed to know which could run production. Each line logged 800 etch-rate measurements: 2 calibration stages × 20 runs × 5 wafers × 4 sites per wafer. The spec is 620 ± 75 Å/min (LSL 545, USL 695).</p>
+        <p class="prose-muted">My job was to rank Lines B through G by stability and capability, find where the variation comes from, and recommend fixes. Line A, the worked example in the source case, served as the baseline.</p>
+      </div>
+      <div class="card reveal reveal-d1 cs-summary">
+        <span class="tag">Headline</span>
+        <ul>
+          <li><strong>One line is production-ready:</strong> Line G (Cpk 2.17).</li>
+          <li><strong>All six lines run low:</strong> means of 587 to 612 against a 620 target, which points to a shared recipe or setup offset.</li>
+          <li><strong>Line D can't be fixed by recentering:</strong> within-wafer spread is the problem (Cp 0.76).</li>
+          <li><strong>Line F drifts after calibration:</strong> about 25 Å/min per stage. A 10-run recalibration interval lifts Ppk from 1.01 to 1.26.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Results</span>
+      <h2>Line ranking</h2>
+      <p>All 40 runs per line. Capability uses subgroup size 4 (the sites on each wafer), so within sigma reflects within-wafer variation.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="data-table">
+        <caption class="sr-only">Etch line capability and verdicts, Lines B to G</caption>
+        <thead>
+          <tr><th scope="col">Line</th><th scope="col">Mean (Å/min)</th><th scope="col">Overall SD</th><th scope="col">Cpk</th><th scope="col">Ppk</th><th scope="col">Expected PPM</th><th scope="col">X̄ chart</th><th scope="col">Verdict</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Line B</th><td>611.8</td><td>15.3</td><td>1.43</td><td>1.45</td><td>7</td><td>In control</td><td><span class="verdict verdict-ok">Ready after offset</span></td></tr>
+          <tr><th scope="row">Line C</th><td>587.3</td><td>20.0</td><td>0.80</td><td>0.70</td><td>17,454</td><td>11 runs out</td><td><span class="verdict verdict-bad">Not ready</span></td></tr>
+          <tr><th scope="row">Line D</th><td>609.1</td><td>33.7</td><td>0.65</td><td>0.64</td><td>33,745</td><td>In control</td><td><span class="verdict verdict-bad">Not ready</span></td></tr>
+          <tr><th scope="row">Line E</th><td>610.1</td><td>14.4</td><td>1.50</td><td>1.51</td><td>3</td><td>In control</td><td><span class="verdict verdict-ok">Ready after offset</span></td></tr>
+          <tr><th scope="row">Line F</th><td>606.6</td><td>20.4</td><td>1.15</td><td>1.01</td><td>1,282</td><td>12 runs out</td><td><span class="verdict verdict-warn">Conditional</span></td></tr>
+          <tr><th scope="row">Line G</th><td>611.8</td><td>10.2</td><td>2.17</td><td>2.19</td><td>~0</td><td>In control</td><td><span class="verdict verdict-good">Production-ready</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Baseline Line A: mean 619.0, Cpk 0.95, 5,594 expected PPM. On target, but variation grows with runs after calibration; recalibrating every 10 runs cuts expected PPM to about 230.</p>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Line by Line</span>
+      <h2>What the data says</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal"><span class="tag">Line B</span><h3>Capable, slightly low</h3><p>Stable, Cpk 1.43, but every lot runs about 8 units below target (95% CI 610.7 to 612.8). Needs a small recipe offset.</p></div>
+      <div class="card reveal reveal-d1"><span class="tag">Line C</span><h3>Off target and unstable</h3><p>Mean 587, 33 units low. 11 of 40 run averages fall outside X̄ limits, and the two calibration stages differ (585.3 vs 589.3, p = 0.005). About 1 in 57 wafers would fail.</p></div>
+      <div class="card reveal reveal-d2"><span class="tag">Line D</span><h3>Too noisy across the wafer</h3><p>Centered acceptably and in control, but within-wafer SD of 33 gives Cp of only 0.76. Recentering won't help; uniformity is the problem. About 1 in 30 fails.</p></div>
+      <div class="card reveal"><span class="tag">Line E</span><h3>Capable, slightly low</h3><p>Stable, Cpk 1.50, about 10 units low. Ready after a small offset.</p></div>
+      <div class="card reveal reveal-d1"><span class="tag">Line F</span><h3>Drifts after calibration</h3><p>Run means fall about 25 units across each stage (622 to 588, then 622 to 590). Using only runs 1 to 10 raises Ppk from 1.01 to 1.26. Workable with tighter recalibration; root-cause the drift.</p></div>
+      <div class="card reveal reveal-d2"><span class="tag">Line G</span><h3>Production-ready</h3><p>Best line: SD 10, Cpk 2.17, in control. Still about 8 units low, so it would also benefit from the shared offset fix.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Root Cause</span>
+      <h2>Where the variation comes from</h2>
+      <p>Nested variance components (Calibration → Run → Wafer → Site), fitted by REML for each line.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <h3>Mostly within the wafer</h3>
+        <p>For Lines B, D, E, and G, roughly 95 to 100% of variance sits between sites on the same wafer. Improving these lines means improving etch uniformity, not run-to-run control.</p>
+      </div>
+      <div class="card reveal reveal-d1">
+        <h3>Run-to-run on C and F</h3>
+        <p>Lines C and F carry about 20 to 25% of their variance at the run level, which matches their out-of-control X̄ charts. Those two lines need tool-level investigation first.</p>
+      </div>
+    </div>
+    <!--
+      EVIDENCE SCREENSHOTS: add JMP exports to img/etch/ and uncomment.
+      Suggested: process-screening.png, line-f-xbar-s.png, line-d-capability.png,
+      line-g-capability.png, variance-components.png
+    <div class="grid grid-2 cs-figs">
+      <figure class="card reveal"><img src="img/etch/process-screening.png" alt="JMP Process Screening summary ranking Lines B to G" loading="lazy"><figcaption>Process Screening: all six lines ranked by stability and capability.</figcaption></figure>
+      <figure class="card reveal"><img src="img/etch/line-f-xbar-s.png" alt="Line F XBar and S chart showing downward drift after each calibration" loading="lazy"><figcaption>Line F: run means drift down after every calibration.</figcaption></figure>
+    </div>
+    -->
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Recommendations</span>
+      <h2>Three fixes, ranked by payoff</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal"><div class="num">01</div><h3>Shared recipe offset</h3><p>Center B, C, E, F, and G on 620. One setup fix moves five lines toward target at once.</p></div>
+      <div class="card reveal reveal-d1"><div class="num">02</div><h3>Uniformity work on D</h3><p>Collect site position (center vs edge) data and run a DOE on etch recipe settings to shrink within-wafer spread.</p></div>
+      <div class="card reveal reveal-d2"><div class="num">03</div><h3>Drift control on C and F</h3><p>Recalibrate every 10 runs as an interim fix, and pull chamber and sensor logs per run to find what drives the drift.</p></div>
+    </div>
+    <div class="card reveal cs-methods">
+      <h3>Tools &amp; methods</h3>
+      <p>JMP 18 · Control Chart Builder (X̄ &amp; S, phased by calibration) · Process Capability (Cpk/Ppk, PPM) · Process Screening · Nested variance components (REML) · JSL scripting for reproducibility</p>
+      <p class="cs-attrib">Data: JMP Academic Case Study 064, <em>Variation in Semiconductor Etching Process</em>. Line A reproduces the published worked example; the analysis of Lines B to G is my own.</p>
+    </div>
+    <p class="reveal mt-40"><a href="projects.html" class="btn btn-outline"><span class="arrow">←</span> Back to all projects</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">JA</span>Joseph Adebanjo</a>
+        <p class="footer-tagline">Materials scientist focused on process control, quality, and the chemistry behind them.</p>
+      </div>
+      <div>
+        <h2 class="footer-heading">Site</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="/Joseph_Adebanjo_Resume.pdf">Resume</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">Elsewhere</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/josephadebanjo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=E8wWffwAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href="mailto:josephadebanjo@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Joseph Adebanjo. All rights reserved.</span>
+      <span>Ph.D. · PMP® · PMI-ACP® · Six Sigma Green Belt</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

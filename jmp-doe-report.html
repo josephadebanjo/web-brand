@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DOE: Quantum-Yield Optimization of Coinage-Metal Emitters</title>
+<meta name="robots" content="noindex"/>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<style>
+  :root{
+    --bg:#0a1322; --panel:#0f1b30; --panel2:#13233d; --line:#22344f;
+    --ink:#eaf1fb; --muted:#9fb2cc; --accent:#6ea8fe; --gold:#e6b64c;
+    --good:#4bd48b; --warn:#e88a8a;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+       line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:32px 22px 60px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.16em;
+           text-transform:uppercase;font-weight:600;margin:0 0 8px}
+  h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0 0 10px;font-weight:700}
+  .lede{color:var(--muted);font-size:16px;max-width:74ch;margin:0 0 22px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+  .chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+        padding:6px 13px;font-size:12.5px;color:var(--muted)}
+  .chip b{color:var(--ink);font-weight:600}
+  .callout{background:linear-gradient(180deg,#12223c,#0f1b30);border:1px solid var(--line);
+           border-left:3px solid var(--gold);border-radius:12px;padding:18px 20px;margin:0 0 30px}
+  .callout h3{margin:0 0 6px;font-size:15px;color:var(--gold);letter-spacing:.02em}
+  .callout p{margin:0;color:var(--ink);font-size:15px}
+  section{margin:0 0 34px}
+  h2{font-size:19px;margin:0 0 4px;font-weight:650}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+        padding:14px 14px 6px;overflow:hidden}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .v{font-size:26px;font-weight:700;color:var(--ink)}
+  .stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .sig{color:var(--good);font-weight:600}
+  .nsig{color:var(--muted)}
+  details{margin-top:8px}
+  summary{cursor:pointer;color:var(--accent);font-size:13.5px;padding:6px 0}
+  .foot{color:var(--muted);font-size:12px;border-top:1px solid var(--line);
+        padding-top:16px;margin-top:10px}
+  @media(max-width:760px){.grid2,.grid4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Design of Experiments &middot; Materials Chemistry</p>
+  <h1>Optimizing Photoluminescence Quantum Yield of Coinage-Metal Emitters</h1>
+  <p class="lede">A full-factorial DOE screening four design levers on the emission
+  efficiency (PLQY) of Cu/Au luminophores, quantifying which factors move the
+  response and where they interact, then predicting the optimal formulation.</p>
+
+  <div class="meta" id="meta"></div>
+
+  <div class="callout">
+    <h3>Key finding</h3>
+    <p id="finding"></p>
+  </div>
+
+  <div class="grid4" id="stats" style="margin-bottom:34px"></div>
+
+  <section>
+    <h2>Effect screening (Pareto)</h2>
+    <p class="sub">Standardized magnitude of each factor and two-factor interaction on PLQY. Bars past the line are statistically significant (p &lt; 0.05).</p>
+    <div class="card"><div id="pareto" style="height:420px"></div></div>
+  </section>
+
+  <section class="grid2">
+    <div>
+      <h2>Actual vs. predicted</h2>
+      <p class="sub">Model fit against the 1:1 line.</p>
+      <div class="card"><div id="avp" style="height:360px"></div></div>
+    </div>
+    <div>
+      <h2>Residuals</h2>
+      <p class="sub">Residual vs. predicted &mdash; checking for structure.</p>
+      <div class="card"><div id="resid" style="height:360px"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Main effects</h2>
+    <p class="sub">Mean PLQY at the low and high setting of each factor.</p>
+    <div class="card"><div id="main" style="height:300px"></div></div>
+  </section>
+
+  <section>
+    <h2>Temperature &times; Rigidity interaction</h2>
+    <p class="sub">Non-parallel lines show the effect of host rigidity depends on temperature &mdash; the largest interaction in the model.</p>
+    <div class="card"><div id="inter" style="height:320px"></div></div>
+  </section>
+
+  <section>
+    <h2>Effects table</h2>
+    <div class="card" style="padding:4px 14px">
+      <table id="efftable"><thead><tr>
+        <th>Term</th><th class="num">Effect</th><th class="num">p-value</th><th>Significant</th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+    <details>
+      <summary>Show experimental design matrix (32 runs)</summary>
+      <div class="card" style="padding:4px 14px;margin-top:8px">
+        <table id="datatable"><thead><tr>
+          <th>Run</th><th>Metal</th><th>Temp</th><th>Ligand</th><th>Rigidity</th><th class="num">PLQY (%)</th>
+        </tr></thead><tbody></tbody></table>
+      </div>
+    </details>
+  </section>
+
+  <p class="foot">Full-factorial 2<sup>4</sup> design, 2 replicates (32 runs). Response: photoluminescence quantum yield (PLQY, %). Model: main effects + all two-factor interactions, OLS. Demonstration dataset generated to illustrate DOE methodology.</p>
+</div>
+
+<script>
+const R = {"n_runs": 32, "n_factors": 4, "reps": 2, "response": "PLQY (%)", "factors": [{"name": "Metal", "low": "Cu", "high": "Au", "desc": "Coinage metal center"}, {"name": "Temp", "low": "298 K", "high": "77 K", "desc": "Measurement temperature"}, {"name": "Ligand", "low": "Low", "high": "High", "desc": "Ligand pi-acceptor strength"}, {"name": "Rigidity", "low": "Flexible", "high": "Rigid", "desc": "Host matrix rigidity"}], "effects": [{"term": "Rigidity", "coef": 11.172, "effect": 22.344, "abs_effect": 22.344, "p": 6.851582532162148e-19, "signif": true}, {"term": "Temp", "coef": 8.822, "effect": 17.644, "abs_effect": 17.644, "p": 8.552590455123152e-17, "signif": true}, {"term": "Metal", "coef": 6.584, "effect": 13.169, "abs_effect": 13.169, "p": 3.026388721063343e-14, "signif": true}, {"term": "Ligand", "coef": 5.166, "effect": 10.331, "abs_effect": 10.331, "p": 3.3995907981302213e-12, "signif": true}, {"term": "Temp:Rigidity", "coef": 5.003, "effect": 10.006, "abs_effect": 10.006, "p": 6.245973798709087e-12, "signif": true}, {"term": "Metal:Ligand", "coef": -3.003, "effect": -6.006, "abs_effect": 6.006, "p": 5.390388108371651e-08, "signif": true}, {"term": "Metal:Temp", "coef": 0.653, "effect": 1.306, "abs_effect": 1.306, "p": 0.08851920972755994, "signif": false}, {"term": "Ligand:Rigidity", "coef": -0.428, "effect": -0.856, "abs_effect": 0.856, "p": 0.25477723037105193, "signif": false}, {"term": "Temp:Ligand", "coef": -0.353, "effect": -0.706, "abs_effect": 0.706, "p": 0.345169331536733, "signif": false}, {"term": "Metal:Rigidity", "coef": 0.116, "effect": 0.231, "abs_effect": 0.231, "p": 0.7549624716450904, "signif": false}], "model": {"r2": 0.991, "r2adj": 0.9866, "rmse": 2.068, "f": 229.96, "f_p": 3.972780290614632e-19, "grand_mean": 55.2}, "actual_vs_pred": [{"actual": 27.4, "pred": 25.446875000000034, "run": 1}, {"actual": 37.4, "pred": 38.40937500000001, "run": 2}, {"actual": 41.8, "pred": 43.34687500000002, "run": 3}, {"actual": 56.3, "pred": 54.59687499999999, "run": 4}, {"actual": 28.6, "pred": 32.484375000000036, "run": 5}, {"actual": 64.6, "pred": 65.459375, "run": 6}, {"actual": 47.9, "pred": 48.971875, "run": 7}, {"actual": 80.6, "pred": 80.23437499999997, "run": 8}, {"actual": 43.4, "pred": 43.08437499999999, "run": 9}, {"actual": 54.9, "pred": 56.50937499999999, "run": 10}, {"actual": 49.1, "pred": 48.97187500000002, "run": 11}, {"actual": 62.8, "pred": 60.684375000000024, "run": 12}, {"actual": 51.7, "pred": 52.73437500000001, "run": 13}, {"actual": 88.9, "pred": 86.171875, "run": 14}, {"actual": 55.9, "pred": 57.20937500000002, "run": 15}, {"actual": 85.9, "pred": 88.93437500000002, "run": 16}, {"actual": 27.6, "pred": 25.446875000000034, "run": 17}, {"actual": 37.6, "pred": 38.40937500000001, "run": 18}, {"actual": 42.1, "pred": 43.34687500000002, "run": 19}, {"actual": 53.4, "pred": 54.59687499999999, "run": 20}, {"actual": 33.9, "pred": 32.484375000000036, "run": 21}, {"actual": 66.5, "pred": 65.459375, "run": 22}, {"actual": 51.2, "pred": 48.971875, "run": 23}, {"actual": 81.0, "pred": 80.23437499999997, "run": 24}, {"actual": 42.2, "pred": 43.08437499999999, "run": 25}, {"actual": 56.4, "pred": 56.50937499999999, "run": 26}, {"actual": 48.1, "pred": 48.97187500000002, "run": 27}, {"actual": 61.6, "pred": 60.684375000000024, "run": 28}, {"actual": 52.7, "pred": 52.73437500000001, "run": 29}, {"actual": 86.8, "pred": 86.171875, "run": 30}, {"actual": 60.9, "pred": 57.20937500000002, "run": 31}, {"actual": 87.3, "pred": 88.93437500000002, "run": 32}], "residuals": [{"pred": 25.446875000000034, "resid": 1.9531249999999645}, {"pred": 38.40937500000001, "resid": -1.0093750000000128}, {"pred": 43.34687500000002, "resid": -1.5468750000000213}, {"pred": 54.59687499999999, "resid": 1.703125000000007}, {"pred": 32.484375000000036, "resid": -3.884375000000034}, {"pred": 65.459375, "resid": -0.859375}, {"pred": 48.971875, "resid": -1.0718749999999986}, {"pred": 80.23437499999997, "resid": 0.36562500000002274}, {"pred": 43.08437499999999, "resid": 0.31562500000001137}, {"pred": 56.50937499999999, "resid": -1.609374999999993}, {"pred": 48.97187500000002, "resid": 0.12812499999998295}, {"pred": 60.684375000000024, "resid": 2.115624999999973}, {"pred": 52.73437500000001, "resid": -1.0343750000000043}, {"pred": 86.171875, "resid": 2.7281250000000057}, {"pred": 57.20937500000002, "resid": -1.3093750000000242}, {"pred": 88.93437500000002, "resid": -3.0343750000000114}, {"pred": 25.446875000000034, "resid": 2.1531249999999673}, {"pred": 38.40937500000001, "resid": -0.80937500000001}, {"pred": 43.34687500000002, "resid": -1.246875000000017}, {"pred": 54.59687499999999, "resid": -1.1968749999999915}, {"pred": 32.484375000000036, "resid": 1.415624999999963}, {"pred": 65.459375, "resid": 1.0406250000000057}, {"pred": 48.971875, "resid": 2.2281250000000057}, {"pred": 80.23437499999997, "resid": 0.7656250000000284}, {"pred": 43.08437499999999, "resid": -0.8843749999999844}, {"pred": 56.50937499999999, "resid": -0.1093749999999929}, {"pred": 48.97187500000002, "resid": -0.871875000000017}, {"pred": 60.684375000000024, "resid": 0.9156249999999773}, {"pred": 52.73437500000001, "resid": -0.03437500000000426}, {"pred": 86.171875, "resid": 0.6281249999999972}, {"pred": 57.20937500000002, "resid": 3.690624999999976}, {"pred": 88.93437500000002, "resid": -1.63437500000002}], "main_effects": {"Metal": {"low_label": "Cu", "high_label": "Au", "low_mean": 48.62, "high_mean": 61.79}, "Temp": {"low_label": "298 K", "high_label": "77 K", "low_mean": 46.38, "high_mean": 64.03}, "Ligand": {"low_label": "Low pi-acc", "high_label": "High pi-acc", "low_mean": 50.04, "high_mean": 60.37}, "Rigidity": {"low_label": "Flexible", "high_label": "Rigid", "low_mean": 44.03, "high_mean": 66.38}}, "interaction_TempRigidity": {"Flexible": {"298 K": 40.21, "77 K": 47.85}, "Rigid": {"298 K": 52.55, "77 K": 80.2}}, "optimum": {"pred_plqy": 88.9, "settings": "Au + 77 K + High pi-acceptor + Rigid host"}, "data": [{"Run": 1, "Metal_lvl": "Cu", "Temp_lvl": "298 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 27.4}, {"Run": 2, "Metal_lvl": "Cu", "Temp_lvl": "298 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 37.4}, {"Run": 3, "Metal_lvl": "Cu", "Temp_lvl": "298 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 41.8}, {"Run": 4, "Metal_lvl": "Cu", "Temp_lvl": "298 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 56.3}, {"Run": 5, "Metal_lvl": "Cu", "Temp_lvl": "77 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 28.6}, {"Run": 6, "Metal_lvl": "Cu", "Temp_lvl": "77 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 64.6}, {"Run": 7, "Metal_lvl": "Cu", "Temp_lvl": "77 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 47.9}, {"Run": 8, "Metal_lvl": "Cu", "Temp_lvl": "77 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 80.6}, {"Run": 9, "Metal_lvl": "Au", "Temp_lvl": "298 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 43.4}, {"Run": 10, "Metal_lvl": "Au", "Temp_lvl": "298 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 54.9}, {"Run": 11, "Metal_lvl": "Au", "Temp_lvl": "298 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 49.1}, {"Run": 12, "Metal_lvl": "Au", "Temp_lvl": "298 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 62.8}, {"Run": 13, "Metal_lvl": "Au", "Temp_lvl": "77 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 51.7}, {"Run": 14, "Metal_lvl": "Au", "Temp_lvl": "77 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 88.9}, {"Run": 15, "Metal_lvl": "Au", "Temp_lvl": "77 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 55.9}, {"Run": 16, "Metal_lvl": "Au", "Temp_lvl": "77 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 85.9}, {"Run": 17, "Metal_lvl": "Cu", "Temp_lvl": "298 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 27.6}, {"Run": 18, "Metal_lvl": "Cu", "Temp_lvl": "298 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 37.6}, {"Run": 19, "Metal_lvl": "Cu", "Temp_lvl": "298 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 42.1}, {"Run": 20, "Metal_lvl": "Cu", "Temp_lvl": "298 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 53.4}, {"Run": 21, "Metal_lvl": "Cu", "Temp_lvl": "77 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 33.9}, {"Run": 22, "Metal_lvl": "Cu", "Temp_lvl": "77 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 66.5}, {"Run": 23, "Metal_lvl": "Cu", "Temp_lvl": "77 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 51.2}, {"Run": 24, "Metal_lvl": "Cu", "Temp_lvl": "77 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 81.0}, {"Run": 25, "Metal_lvl": "Au", "Temp_lvl": "298 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 42.2}, {"Run": 26, "Metal_lvl": "Au", "Temp_lvl": "298 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 56.4}, {"Run": 27, "Metal_lvl": "Au", "Temp_lvl": "298 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 48.1}, {"Run": 28, "Metal_lvl": "Au", "Temp_lvl": "298 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 61.6}, {"Run": 29, "Metal_lvl": "Au", "Temp_lvl": "77 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 52.7}, {"Run": 30, "Metal_lvl": "Au", "Temp_lvl": "77 K", "Ligand_lvl": "Low pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 86.8}, {"Run": 31, "Metal_lvl": "Au", "Temp_lvl": "77 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Flexible", "PLQY": 60.9}, {"Run": 32, "Metal_lvl": "Au", "Temp_lvl": "77 K", "Ligand_lvl": "High pi-acc", "Rigidity_lvl": "Rigid", "PLQY": 87.3}]};
+const C = {bg:'rgba(0,0,0,0)', ink:'#eaf1fb', muted:'#9fb2cc', line:'#22344f',
+           accent:'#6ea8fe', gold:'#e6b64c', good:'#4bd48b'};
+const baseLayout = {
+  paper_bgcolor:C.bg, plot_bgcolor:C.bg,
+  font:{color:C.ink, family:'-apple-system,Segoe UI,Roboto,sans-serif', size:12.5},
+  margin:{l:60,r:20,t:14,b:44},
+  xaxis:{gridcolor:C.line, zerolinecolor:C.line, linecolor:C.line},
+  yaxis:{gridcolor:C.line, zerolinecolor:C.line, linecolor:C.line},
+};
+const CFG = {displayModeBar:false, responsive:true};
+const L = (o)=>Object.assign(JSON.parse(JSON.stringify(baseLayout)), o||{});
+
+// ---- meta chips ----
+document.getElementById('meta').innerHTML = [
+  `<span class="chip"><b>${R.n_runs}</b> runs</span>`,
+  `<span class="chip"><b>2^${R.n_factors}</b> full factorial</span>`,
+  `<span class="chip"><b>${R.reps}</b> replicates</span>`,
+  `<span class="chip">Response: <b>PLQY (%)</b></span>`,
+].join('');
+
+// ---- finding ----
+const topE = R.effects[0], inter0 = R.effects.find(e=>e.term.includes(':'));
+document.getElementById('finding').innerHTML =
+  `Host-matrix <b>rigidity</b> is the single largest lever on quantum yield `+
+  `(effect ${topE.effect.toFixed(1)} pts), followed by cryogenic temperature and the Au center. `+
+  `A significant <b>temperature&times;rigidity</b> synergy means a rigid host recovers most of the `+
+  `efficiency lost at room temperature. Predicted optimum: <b>${R.optimum.pred_plqy}% PLQY</b> `+
+  `at ${R.optimum.settings}.`;
+
+// ---- stat cards ----
+document.getElementById('stats').innerHTML = [
+  ['R²', R.model.r2.toFixed(3)],
+  ['Adj R²', R.model.r2adj.toFixed(3)],
+  ['RMSE', R.model.rmse.toFixed(2)+'%'],
+  ['Pred. optimum', R.optimum.pred_plqy+'%'],
+].map(([k,v])=>`<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('');
+
+// ---- Pareto ----
+const eff = R.effects.slice().sort((a,b)=>a.abs_effect-b.abs_effect);
+const pretty = t=>t.replace(':',' × ');
+Plotly.newPlot('pareto', [{
+  type:'bar', orientation:'h',
+  y:eff.map(e=>pretty(e.term)), x:eff.map(e=>e.abs_effect),
+  marker:{color:eff.map(e=>e.signif?C.accent:'#3a4d6b'),
+          line:{color:C.line,width:1}},
+  text:eff.map(e=>e.effect.toFixed(1)), textposition:'auto',
+  textfont:{color:'#0a1322',size:11},
+  hovertemplate:'%{y}<br>effect %{x:.1f} pts<extra></extra>',
+}], L({margin:{l:150,r:20,t:8,b:40}, xaxis:{title:'|Effect| on PLQY (pts)',gridcolor:C.line,linecolor:C.line}, yaxis:{gridcolor:'rgba(0,0,0,0)',linecolor:C.line}}), CFG);
+
+// ---- Actual vs predicted ----
+const av = R.actual_vs_pred;
+const lo = Math.min(...av.map(d=>Math.min(d.actual,d.pred)))-3;
+const hi = Math.max(...av.map(d=>Math.max(d.actual,d.pred)))+3;
+Plotly.newPlot('avp', [
+  {x:[lo,hi],y:[lo,hi],mode:'lines',line:{color:C.muted,dash:'dash',width:1.3},hoverinfo:'skip',showlegend:false},
+  {x:av.map(d=>d.pred), y:av.map(d=>d.actual), mode:'markers',
+   marker:{color:C.accent,size:8,opacity:.85,line:{color:'#0a1322',width:1}},
+   hovertemplate:'pred %{x:.1f}<br>actual %{y:.1f}<extra></extra>',showlegend:false},
+], L({xaxis:{title:'Predicted PLQY (%)',range:[lo,hi],gridcolor:C.line,linecolor:C.line},
+      yaxis:{title:'Actual PLQY (%)',range:[lo,hi],gridcolor:C.line,linecolor:C.line}}), CFG);
+
+// ---- Residuals ----
+const rs = R.residuals;
+Plotly.newPlot('resid', [
+  {x:[Math.min(...rs.map(d=>d.pred))-2,Math.max(...rs.map(d=>d.pred))+2],y:[0,0],
+   mode:'lines',line:{color:C.muted,dash:'dash',width:1.2},hoverinfo:'skip',showlegend:false},
+  {x:rs.map(d=>d.pred), y:rs.map(d=>d.resid), mode:'markers',
+   marker:{color:C.gold,size:7,opacity:.85,line:{color:'#0a1322',width:1}},
+   hovertemplate:'pred %{x:.1f}<br>resid %{y:.2f}<extra></extra>',showlegend:false},
+], L({xaxis:{title:'Predicted PLQY (%)',gridcolor:C.line,linecolor:C.line},
+      yaxis:{title:'Residual',gridcolor:C.line,linecolor:C.line}}), CFG);
+
+// ---- Main effects ----
+const me = R.main_effects, fnames=Object.keys(me);
+const traces=[]; const ann=[];
+fnames.forEach((f,i)=>{
+  const m=me[f];
+  traces.push({x:[f+'↓',f+'↑'],y:[m.low_mean,m.high_mean],mode:'lines+markers',
+    line:{color:C.accent,width:2},marker:{size:8,color:C.accent},
+    name:f, hovertemplate:'%{x}: %{y:.1f}%<extra>'+f+'</extra>',showlegend:false});
+});
+// use small-multiple style via categories
+const cats=[]; const yv=[]; const cols=[];
+fnames.forEach(f=>{const m=me[f];
+  cats.push(m.low_label+' ('+f+')'); yv.push(m.low_mean); cols.push('#3a4d6b');
+  cats.push(m.high_label+' ('+f+')'); yv.push(m.high_mean); cols.push(C.accent);
+});
+Plotly.newPlot('main', [{
+  type:'bar', x:cats, y:yv, marker:{color:cols,line:{color:C.line,width:1}},
+  text:yv.map(v=>v.toFixed(1)),textposition:'outside',textfont:{color:C.muted,size:10},
+  hovertemplate:'%{x}<br>mean PLQY %{y:.1f}%<extra></extra>',
+}], L({margin:{l:50,r:14,t:20,b:80},
+     xaxis:{tickangle:-30,gridcolor:'rgba(0,0,0,0)',linecolor:C.line},
+     yaxis:{title:'Mean PLQY (%)',gridcolor:C.line,linecolor:C.line}}), CFG);
+
+// ---- Interaction ----
+const it=R.interaction_TempRigidity;
+const rigLabels=Object.keys(it);
+const tempKeys=Object.keys(it[rigLabels[0]]);
+const itr=rigLabels.map((rg,i)=>({
+  x:tempKeys, y:tempKeys.map(t=>it[rg][t]), mode:'lines+markers', name:rg+' host',
+  line:{color:i===0?C.gold:C.accent,width:2.4}, marker:{size:9},
+  hovertemplate:rg+' &middot; %{x}: %{y:.1f}%<extra></extra>',
+}));
+Plotly.newPlot('inter', itr, L({
+  margin:{l:56,r:16,t:12,b:44},
+  legend:{orientation:'h',y:1.12,x:0,font:{color:C.muted}},
+  xaxis:{title:'Temperature',gridcolor:C.line,linecolor:C.line},
+  yaxis:{title:'Mean PLQY (%)',gridcolor:C.line,linecolor:C.line}}), CFG);
+
+// ---- Effects table ----
+document.querySelector('#efftable tbody').innerHTML = R.effects.map(e=>{
+  const p = e.p<0.001 ? '&lt;0.001' : e.p.toFixed(3);
+  return `<tr><td>${pretty(e.term)}</td><td class="num">${e.effect.toFixed(2)}</td>`+
+         `<td class="num">${p}</td><td class="${e.signif?'sig':'nsig'}">`+
+         `${e.signif?'✓ yes':'no'}</td></tr>`;
+}).join('');
+
+// ---- Data table ----
+document.querySelector('#datatable tbody').innerHTML = R.data.map(d=>
+  `<tr><td>${d.Run}</td><td>${d.Metal_lvl}</td><td>${d.Temp_lvl}</td>`+
+  `<td>${d.Ligand_lvl}</td><td>${d.Rigidity_lvl}</td><td class="num">${d.PLQY}</td></tr>`
+).join('');
+</script>
+</body>
+</html>

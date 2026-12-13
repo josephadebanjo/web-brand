@@ -4,3 +4,12 @@ node_modules/
 
 # Preview crops (not used on the site)
 img/_crop_*.jpg
+
+# Local design previews (not for upload)
+preview-*.html
+
+# Private notes and working files (not for the public site)
+*.md
+*.docx
+Claude outputs/
+*.WordPress.*.xml

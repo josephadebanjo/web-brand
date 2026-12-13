@@ -2,22 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://josephadebanjo.com/</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://josephadebanjo.com/about.html</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://josephadebanjo.com/projects.html</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://josephadebanjo.com/resume.html</loc>
-    <priority>0.7</priority>
+    <loc>https://josephadebanjo.com/doe-quantum-yield.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://josephadebanjo.com/contact.html</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://josephadebanjo.com/etch-spc-case-study.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>

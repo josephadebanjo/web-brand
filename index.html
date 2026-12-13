@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0a1322">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <title>Joseph Adebanjo, Ph.D. — Scientist &amp; Certified Project Leader</title>
-  <meta name="description" content="Joseph Adebanjo, Ph.D. — Senior scientist and certified project leader (PMP, PMI-ACP) delivering R&D programs across pharma, materials, and semiconductor domains.">
-  <meta property="og:title" content="Joseph Adebanjo, Ph.D. — Scientist &amp; Certified Project Leader">
-  <meta property="og:description" content="Delivering complex R&D programs in regulated and high-precision environments — from pharma to advanced materials and semiconductor science.">
+  <title>Joseph Adebanjo, Ph.D. | Materials Process &amp; Quality</title>
+  <meta name="description" content="Materials scientist for process and quality roles: SPC, process capability, DOE, and root-cause analysis, backed by a chemistry Ph.D., PMP, and Six Sigma.">
+  <meta property="og:title" content="Joseph Adebanjo, Ph.D. | Materials Process &amp; Quality">
+  <meta property="og:description" content="Materials scientist for process and quality roles: SPC, process capability, DOE, and root-cause analysis, backed by a chemistry Ph.D., PMP, and Six Sigma.">
+  <meta property="og:site_name" content="Joseph Adebanjo">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://josephadebanjo.com/img/headshot.jpg">
+  <meta property="og:image:alt" content="Portrait of Joseph Adebanjo, Ph.D.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Joseph Adebanjo, Ph.D. | Materials Process &amp; Quality">
+  <meta name="twitter:description" content="Materials scientist for process and quality roles: SPC, process capability, DOE, and root-cause analysis, backed by a chemistry Ph.D., PMP, and Six Sigma.">
   <meta name="twitter:image" content="https://josephadebanjo.com/img/headshot.jpg">
   <meta property="og:url" content="https://josephadebanjo.com/">
   <link rel="canonical" href="https://josephadebanjo.com/">
@@ -23,7 +27,7 @@
     "honorificSuffix": "Ph.D.",
     "url": "https://josephadebanjo.com/",
     "email": "mailto:josephadebanjo@gmail.com",
-    "jobTitle": "Senior Scientist & Scientific Project Manager",
+    "jobTitle": "Materials Scientist, Process and Quality",
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "University of North Texas" },
       { "@type": "CollegeOrUniversity", "name": "University of Ibadan" }
@@ -33,8 +37,9 @@
       { "@type": "EducationalOccupationalCredential", "name": "Project Management Professional (PMP)" },
       { "@type": "EducationalOccupationalCredential", "name": "PMI Agile Certified Practitioner (PMI-ACP)" }
     ],
-    "knowsAbout": ["Pharmaceutical R&D", "Materials Chemistry", "Semiconductor Materials", "GxP Compliance", "Computational Chemistry (DFT)", "Agile Project Management", "Lean Six Sigma"],
+    "knowsAbout": ["Statistical Process Control", "Process Capability Analysis", "Design of Experiments", "Root Cause Analysis", "Lean Six Sigma", "FMEA", "Materials Characterization", "Luminescent Materials", "JMP"],
     "memberOf": [
+      { "@type": "Organization", "name": "American Society for Quality" },
       { "@type": "Organization", "name": "Project Management Institute" },
       { "@type": "Organization", "name": "American Chemical Society" },
       { "@type": "Organization", "name": "Sigma Xi" }
@@ -47,9 +52,8 @@
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a1322'/%3E%3Ctext x='50' y='68' font-family='Arial' font-size='52' font-weight='bold' fill='%2310b5b3' text-anchor='middle'%3EJA%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -60,15 +64,14 @@
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="index.html"><span class="brand-mark">JA</span>Joseph Adebanjo</a>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
+    <button type="button" class="nav-toggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html" class="active">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="projects.html">Projects</a></li>
-      <li><a href="resume.html">Resume</a></li>
-      <li><a href="https://blog.josephadebanjo.com/blog/" target="_blank" rel="noopener noreferrer">Blog</a></li>
+      <li><a href="/Joseph_Adebanjo_Resume.pdf">Resume</a></li>
       <li><a href="contact.html" class="nav-cta">Contact</a></li>
     </ul>
   </div>
@@ -77,94 +80,62 @@
 <main id="main">
 
 <section class="hero">
-  <div class="hero-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="hero-grid-overlay"></div>
-  </div>
   <div class="container">
     <div class="hero-layout">
       <div>
-        <div class="hero-badge"><span class="pulse-dot"></span>Available for new opportunities</div>
-        <p style="font-family: var(--font-display); font-weight: 700; font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: var(--teal-bright); letter-spacing: 0.01em; margin: 16px 0 6px;">Joseph Adebanjo, Ph.D., PMP, PMI-ACP</p>
-        <h1>Where deep science meets <span class="grad-text">disciplined delivery.</span></h1>
-        <p class="lead">I'm a synthetic chemist who runs research with the discipline of a certified program manager. I design, make, and characterize advanced materials, and I deliver the program around them: on time, in compliance, fully documented.</p>
+        <div class="hero-badge">Available for new opportunities</div>
+        <p class="hero-name">Joseph Adebanjo, Ph.D., PMP, PMI-ACP</p>
+        <h1>I make materials processes <span class="accent-text">capable and in control.</span></h1>
+        <p class="lead">Ph.D. materials chemist focused on process and quality: statistical process control, capability analysis, designed experiments, and root-cause work, grounded in hands-on characterization (SEM, XPS, XRD, NMR) and certified project leadership.</p>
         <div class="hero-actions">
-          <a href="resume.html" class="btn btn-primary">View My Resume <span class="arrow">→</span></a>
+          <a href="/Joseph_Adebanjo_Resume.pdf" class="btn btn-primary">View Resume (PDF) <span class="arrow">→</span></a>
           <a href="contact.html" class="btn btn-ghost">Let's Talk</a>
         </div>
       </div>
       <div class="hero-portrait">
         <picture>
           <source type="image/webp" srcset="img/headshot-400.webp 1x, img/headshot-800.webp 2x">
-          <img src="img/headshot-400.jpg" srcset="img/headshot-400.jpg 1x, img/headshot.jpg 2x" alt="Joseph Adebanjo, Ph.D." width="330" height="330" fetchpriority="high" decoding="async" data-hide-on-error=".hero-portrait">
+          <img src="img/headshot-400.jpg" srcset="img/headshot-400.jpg 1x, img/headshot.jpg 2x" alt="Joseph Adebanjo, Ph.D." width="330" height="330" fetchpriority="high" decoding="async" onerror="this.closest('.hero-portrait').style.display='none'">
         </picture>
-        <span class="portrait-badge">Joseph Adebanjo, Ph.D., PMP, PMI-ACP</span>
       </div>
-    </div>
-    <div class="hero-creds">
-      <span class="cred">Ph.D. Inorganic &amp; Materials Chemistry</span>
-      <span class="cred">PMP®</span>
-      <span class="cred">PMI-ACP®</span>
-      <span class="cred">Six Sigma Green Belt</span>
     </div>
   </div>
 </section>
 
 <div class="trust-bar">
   <div class="container">
-    <span class="trust-item"><strong>Research team lead</strong> — milestones 15% ahead of schedule</span>
+    <span class="trust-item"><strong>Research team lead:</strong> milestones 15% ahead of schedule</span>
     <span class="trust-item">Published in <strong>Organometallics</strong> &amp; <strong>Dalton Transactions</strong></span>
-    <span class="trust-item"><strong>PMI Dallas Chapter</strong> Newsletter Director</span>
-    <span class="trust-item"><strong>10+</strong> professional certifications</span>
+    <span class="trust-item">Preparing for the <strong>ASQ CQE</strong></span>
   </div>
 </div>
 
-<div class="strip" aria-hidden="true">
-  <div class="strip-track">
-    <span>GxP Compliance</span><span class="dot">◆</span>
-    <span>DFT &amp; HPC Computing</span><span class="dot">◆</span>
-    <span>SEM · XPS · NMR · EDS</span><span class="dot">◆</span>
-    <span>Lean Six Sigma</span><span class="dot">◆</span>
-    <span>Agile Program Management</span><span class="dot">◆</span>
-    <span>CMC Strategy</span><span class="dot">◆</span>
-    <span>Python &amp; Bash Automation</span><span class="dot">◆</span>
-    <span>GxP Compliance</span><span class="dot">◆</span>
-    <span>DFT &amp; HPC Computing</span><span class="dot">◆</span>
-    <span>SEM · XPS · NMR · EDS</span><span class="dot">◆</span>
-    <span>Lean Six Sigma</span><span class="dot">◆</span>
-    <span>Agile Program Management</span><span class="dot">◆</span>
-    <span>CMC Strategy</span><span class="dot">◆</span>
-    <span>Python &amp; Bash Automation</span><span class="dot">◆</span>
-  </div>
-</div>
 
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
       <span class="kicker">What I Do</span>
-      <h2>One skill set.<br>Multiple frontiers.</h2>
-      <p>Deep scientific training combined with certified project leadership translates across industries where precision, compliance, and execution decide outcomes.</p>
+      <h2>Process, quality,<br>and the science behind them.</h2>
+      <p>Quality decisions are only as good as the measurements and statistics behind them. I bring both: the chemistry to understand a material, and the statistics to keep its process in control.</p>
     </div>
     <div class="grid grid-3">
       <div class="card focus-card reveal">
         <div class="num">01</div>
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
-        <h3>Materials &amp; Semiconductor Science</h3>
-        <p>Luminescent materials and OLED emitter chemistry, advanced characterization (SEM, XPS, XRD, NMR, photophysics), and DFT modeling on HPC clusters for next-generation materials.</p>
+        <h3>Process Control &amp; Capability</h3>
+        <p>X̄ &amp; S control charts, Cpk/Ppk capability studies, process screening, and nested variance components to qualify lines, set limits, and keep processes in control.</p>
       </div>
       <div class="card focus-card reveal reveal-d1">
         <div class="num">02</div>
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5.3 8.8A2 2 0 0 0 6.4 21h11.2a2 2 0 0 0 1.7-3.2L14 9V3"/><path d="M7.5 15h9"/></svg></div>
-        <h3>Pharma &amp; Biotech R&amp;D</h3>
-        <p>End-to-end program delivery from discovery to commercialization: CMC strategy, GxP compliance, analytical method development, and regulatory support across IND, NDA, and ANDA.</p>
+        <h3>Experimentation &amp; Root Cause</h3>
+        <p>Designed experiments, regression, FMEA, and Lean Six Sigma (DMAIC) to find what drives variation, fix it, and prove the fix held.</p>
       </div>
       <div class="card focus-card reveal reveal-d2">
         <div class="num">03</div>
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
-        <h3>Program &amp; Process Leadership</h3>
-        <p>Agile and predictive project management, Lean Six Sigma optimization, risk management (FMEA, CAPA), and cross-functional stakeholder alignment.</p>
+        <h3>Materials Characterization</h3>
+        <p>SEM/EDX, XPS, PXRD, NMR, and photophysics, plus DFT modeling, to connect a process to the material it actually produces.</p>
       </div>
     </div>
   </div>
@@ -178,14 +149,10 @@
         <div class="stat-label">Inorganic &amp; Materials Chemistry, UNT</div>
       </div>
       <div class="stat reveal reveal-d1">
-        <div class="stat-num"><span data-count="10" data-suffix="+">10+</span></div>
-        <div class="stat-label">Professional certifications</div>
+        <div class="stat-num"><span data-count="5">5</span></div>
+        <div class="stat-label">Peer-reviewed publications</div>
       </div>
       <div class="stat reveal reveal-d2">
-        <div class="stat-num"><span data-count="7">7</span></div>
-        <div class="stat-label">Peer-reviewed publications (5 published, 2 in pipeline)</div>
-      </div>
-      <div class="stat reveal reveal-d3">
         <div class="stat-num"><span class="accent" data-count="40" data-suffix="%">40%</span></div>
         <div class="stat-label">Analysis time cut through automation</div>
       </div>
@@ -200,15 +167,16 @@
       <h2>Featured projects</h2>
     </div>
     <div class="grid grid-3">
-      <div class="card reveal">
+      <a class="card article-card reveal" href="etch-spc-case-study.html">
+        <span class="tag">SPC · JMP</span>
+        <h3>Qualifying Six Semiconductor Etch Lines</h3>
+        <p>Control charts, Cpk/Ppk, and nested variance components on 4,800 measurements. One line ready to ship, a shared low bias, and a drift fix.</p>
+        <span class="read-more">Read case study <span class="arrow">→</span></span>
+      </a>
+      <div class="card reveal reveal-d1">
         <span class="tag">Materials Science</span>
         <h3>Advanced Materials Characterization</h3>
         <p>SEM/EDX, powder XRD, XPS, and NMR linked to fluorescence photophysics (lifetimes, quantum yields, room and cryogenic temperatures) to connect structure, composition, and performance.</p>
-      </div>
-      <div class="card reveal reveal-d1">
-        <span class="tag">Scientific Computing</span>
-        <h3>HPC DFT Automation Pipeline</h3>
-        <p>Python + Bash pipeline that submits, monitors, and post-processes Gaussian/ORCA/VASP jobs for large-scale materials screening.</p>
       </div>
       <div class="card reveal reveal-d2">
         <span class="tag">OLED Emitters</span>
@@ -216,77 +184,7 @@
         <p>Au, Ag, and Cu cyclic trinuclear luminophores with emission tuned through metal, ligand, and supramolecular design for display applications.</p>
       </div>
     </div>
-    <p class="reveal" style="margin-top: 40px;"><a href="projects.html" class="btn btn-outline">All Projects &amp; Experience <span class="arrow">→</span></a></p>
-  </div>
-</section>
-
-<section class="section" style="padding-top: 0;">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="kicker">How I Work</span>
-      <h2>A repeatable path from ambiguity to delivery</h2>
-      <p>The same discipline applies whether the deliverable is a validated method, an optimized process, or a published study.</p>
-    </div>
-    <div class="grid grid-4">
-      <div class="card focus-card reveal">
-        <div class="num">STEP 01</div>
-        <h3>Define</h3>
-        <p>Clarify scope, success criteria, constraints, and compliance requirements before any work begins. No ambiguity survives this phase.</p>
-      </div>
-      <div class="card focus-card reveal reveal-d1">
-        <div class="num">STEP 02</div>
-        <h3>Plan</h3>
-        <p>Break the program into milestones with risk registers (FMEA), resource plans, and stakeholder communication built in from day one.</p>
-      </div>
-      <div class="card focus-card reveal reveal-d2">
-        <div class="num">STEP 03</div>
-        <h3>Execute</h3>
-        <p>Agile iterations with measurable checkpoints. Automate the repetitive, document the auditable, escalate the blocking.</p>
-      </div>
-      <div class="card focus-card reveal reveal-d3">
-        <div class="num">STEP 04</div>
-        <h3>Deliver &amp; Improve</h3>
-        <p>Hand over validated, documented outcomes, then run the retrospective. Every project leaves the process stronger than it found it.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section dark">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="kicker">Writing</span>
-      <h2>Latest articles</h2>
-      <p>For pharma, biotech, and technical professionals — on the operational, financial, and scientific challenges between a great idea and a delivered product.</p>
-    </div>
-    <div class="grid grid-3">
-      <a class="card article-card reveal" href="https://blog.josephadebanjo.com/new-drug-development-overview/" target="_blank" rel="noopener noreferrer">
-        <span class="tag">Drug Development</span>
-        <h3>From Molecule to Medicine: An Overview of New Drug Development</h3>
-        <span class="read-more">Read article <span class="arrow">→</span></span>
-      </a>
-      <a class="card article-card reveal reveal-d1" href="https://blog.josephadebanjo.com/green-chemistry-biotech-biocompatible-solvents/" target="_blank" rel="noopener noreferrer">
-        <span class="tag">Green Chemistry</span>
-        <h3>Green Chemistry in Biotech: The Solvent Problem Nobody Is Talking About</h3>
-        <span class="read-more">Read article <span class="arrow">→</span></span>
-      </a>
-      <a class="card article-card reveal reveal-d2" href="https://blog.josephadebanjo.com/pmp-thinking-experiment-design-chemistry/" target="_blank" rel="noopener noreferrer">
-        <span class="tag">Project Management</span>
-        <h3>How PMP Thinking Changed the Way I Design Experiments</h3>
-        <span class="read-more">Read article <span class="arrow">→</span></span>
-      </a>
-      <a class="card article-card reveal reveal-d1" href="https://blog.josephadebanjo.com/ai-pharma-rd-timelines-data/" target="_blank" rel="noopener noreferrer">
-        <span class="tag">AI in Pharma</span>
-        <h3>AI Is Compressing Pharma R&amp;D Timelines. Here Is What the Data Shows.</h3>
-        <span class="read-more">Read article <span class="arrow">→</span></span>
-      </a>
-      <a class="card article-card reveal reveal-d2" href="https://blog.josephadebanjo.com/the-alchemy-of-accountability-transitioning-from-academic-lab-notebooks-to-gmp-documentation/" target="_blank" rel="noopener noreferrer">
-        <span class="tag">Compliance</span>
-        <h3>The Alchemy of Accountability: From Academic Notebooks to GMP Documentation</h3>
-        <span class="read-more">Read article <span class="arrow">→</span></span>
-      </a>
-    </div>
-    <p class="reveal" style="margin-top: 40px;"><a href="https://blog.josephadebanjo.com/blog/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Visit the Blog <span class="arrow">→</span></a></p>
+    <p class="reveal mt-40"><a href="projects.html" class="btn btn-outline">All Projects &amp; Experience <span class="arrow">→</span></a></p>
   </div>
 </section>
 
@@ -295,7 +193,7 @@
     <div class="cta-band reveal">
       <div>
         <h2>Let's build something precise.</h2>
-        <p>Open to Senior Scientist and Scientific Project Manager roles across pharma, semiconductor, and technology.</p>
+        <p>Open to Process Engineer, Quality Engineer, and Process Development roles in semiconductors, specialty chemicals, and advanced materials manufacturing.</p>
       </div>
       <a href="contact.html" class="btn btn-primary">Get in Touch <span class="arrow">→</span></a>
     </div>
@@ -309,22 +207,21 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="index.html"><span class="brand-mark">JA</span>Joseph Adebanjo</a>
-        <p style="margin-top: 18px; font-size: 0.93rem; max-width: 340px;">Ph.D. scientist and certified project leader delivering R&amp;D programs with scientific rigor and disciplined execution.</p>
+        <p class="footer-tagline">Materials scientist focused on process control, quality, and the chemistry behind them.</p>
       </div>
       <div>
-        <h4>Site</h4>
+        <h2 class="footer-heading">Site</h2>
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="projects.html">Projects</a></li>
-          <li><a href="resume.html">Resume</a></li>
+          <li><a href="/Joseph_Adebanjo_Resume.pdf">Resume</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4>Elsewhere</h4>
+        <h2 class="footer-heading">Elsewhere</h2>
         <ul>
-          <li><a href="https://blog.josephadebanjo.com/blog/" target="_blank" rel="noopener noreferrer">Blog</a></li>
           <li><a href="https://www.linkedin.com/in/josephadebanjo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a href="https://scholar.google.com/citations?user=E8wWffwAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
           <li><a href="mailto:josephadebanjo@gmail.com">Email</a></li>
@@ -338,6 +235,6 @@
   </div>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

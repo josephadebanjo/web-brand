@@ -55,25 +55,7 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('open')) setNav(false);
     });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 960 && nav.classList.contains('open')) setNav(false);
-    });
   }
-
-  /* Declarative image fallback for failed image loads */
-  document.querySelectorAll('img[data-hide-on-error]').forEach(function (img) {
-    img.addEventListener('error', function () {
-      var target = img.getAttribute('data-hide-on-error');
-      if (target && target !== 'self') {
-        var container = img.closest(target);
-        if (container) {
-          container.style.display = 'none';
-          return;
-        }
-      }
-      img.style.display = 'none';
-    }, { once: true });
-  });
 
   /* Scroll reveal (skipped entirely for reduced motion; CSS shows content) */
   var revealEls = document.querySelectorAll('.reveal');
